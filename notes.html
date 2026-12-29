@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💌 Love Notes • Bubu & Dudu Miss U</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div id="particles"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-link"><span>🏠</span> Home</a>
+    <a href="gallery.html" class="nav-link"><span>🌸</span> Gallery</a>
+    <a href="notes.html" class="nav-link active"><span>💌</span> Notes</a>
+    <a href="hug.html" class="nav-link"><span>🤗</span> Hugs</a>
+    <a href="about.html" class="nav-link"><span>✨</span> About</a>
+  </nav>
+
+  <main class="main">
+    <h1 class="page-title">Miss U Notes 💌</h1>
+    <p class="page-sub">Write something sweet • or generate a random message</p>
+
+    <!-- Generator -->
+    <div class="note-input-area" style="margin-bottom: 40px;">
+      <h3 style="margin-bottom: 12px; color: #8b6f5c;">✨ Random Miss-You Generator</h3>
+      <button id="generate-btn" class="btn btn-primary">🎲 Generate a Sweet Message</button>
+      <div id="generated-msg" style="margin-top: 24px; min-height: 70px; transition: opacity 0.3s;">
+        <p style="color:#c4a484;">Click the button for a little dose of love...</p>
+      </div>
+    </div>
+
+    <!-- Write your own -->
+    <div class="note-input-area">
+      <h3 style="margin-bottom: 8px; color: #8b6f5c;">✍️ Leave a Note</h3>
+      <p style="font-size: 0.9rem; color: #a08070; margin-bottom: 16px;">Notes are saved in your browser</p>
+      
+      <form id="note-form">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center;">
+          <select id="note-from" class="note-input" style="width:auto; max-width:160px;">
+            <option value="bubu">🐼 From Bubu</option>
+            <option value="dudu">🐻 From Dudu</option>
+          </select>
+          <input type="text" id="note-input" class="note-input" placeholder="I miss you because..." maxlength="120" required>
+          <button type="submit" class="btn btn-primary">Send 💕</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Notes list -->
+    <h3 style="text-align:center; color:#8b6f5c; margin: 30px 0 16px;">Recent Notes</h3>
+    <div id="notes-list" class="notes-list">
+      <!-- Notes appear here -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    Every word written with a soft heart 💕
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+/* ===== Bubu & Dudu Miss U - Super Cute Dynamic Styles ===== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comic+Neue:wght@700&display=swap');
+
+:root {
+  --pink: #ffb6c1;
+  --soft-pink: #ffe4ec;
+  --peach: #ffd1b3;
+  --cream: #fff8f0;
+  --brown: #c4a484;
+  --dark-brown: #8b6f5c;
+  --panda-white: #ffffff;
+  --panda-black: #2c2c2c;
+  --lavender: #e8d5f2;
+  --mint: #d4f0e8;
+  --heart: #ff6b8a;
+  --shadow: 0 8px 32px rgba(255, 107, 138, 0.15);
+  --radius: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #fff8f0 0%, #ffe4ec 40%, #e8d5f2 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #5a4a42;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating background particles container */
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.7;
+  animation: floatUp linear infinite;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Soft glowing orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+
+.orb1 { width: 280px; height: 280px; background: #ffb6c1; top: 10%; left: 5%; }
+.orb2 { width: 220px; height: 220px; background: #e8d5f2; top: 60%; right: 8%; animation-delay: -4s; }
+.orb3 { width: 180px; height: 180px; background: #d4f0e8; bottom: 15%; left: 30%; animation-delay: -8s; }
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -30px) scale(1.15); }
+}
+
+/* ===== Navigation ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: rgba(255, 248, 240, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(255, 182, 193, 0.4);
+  box-shadow: 0 4px 20px rgba(255, 107, 138, 0.08);
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #8b6f5c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(135deg, #ffb6c1, #ff8fab);
+  color: white;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.35);
+}
+
+.nav-link span {
+  font-size: 1.1rem;
+}
+
+/* ===== Main Layout ===== */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 20px 60px;
+  min-height: 100vh;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  text-align: center;
+  padding: 40px 20px 60px;
+}
+
+.hero-title {
+  font-family: 'Comic Neue', cursive;
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff6b8a, #c77dff, #ff8fab);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  animation: titlePulse 3s ease-in-out infinite;
+  letter-spacing: -1px;
+}
+
+@keyframes titlePulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.03); filter: brightness(1.1); }
+}
+
+.hero-sub {
+  font-size: 1.25rem;
+  color: #8b6f5c;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+/* Character stage */
+.character-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 30px auto 40px;
+  min-height: 220px;
+  position: relative;
+}
+
+.character {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.character:hover {
+  transform: scale(1.12) translateY(-12px);
+}
+
+.character.bounce {
+  animation: bounce 2.2s ease-in-out infinite;
+}
+
+.character.bounce-delay {
+  animation: bounce 2.2s ease-in-out infinite 0.4s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* Pure CSS Chibi Bubu (white panda) */
+.bubu {
+  width: 140px;
+  height: 150px;
+}
+
+.bubu .body {
+  width: 110px;
+  height: 100px;
+  background: #fff;
+  border-radius: 50% 50% 45% 45%;
+  border: 3px solid #2c2c2c;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: inset -6px -6px 0 rgba(0,0,0,0.04);
+}
+
+.bubu .ear {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: #2c2c2c;
+  border-radius: 50%;
+  top: -12px;
+}
+
+.bubu .ear.left { left: 8px; }
+.bubu .ear.right { right: 8px; }
+
+.bubu .eye {
+  position: absolute;
+  width: 14px;
+  height: 16px;
+  background: #2c2c2c;
+  border-radius: 50%;
+  top: 38px;
+}
+
+.bubu .eye.left { left: 28px; }
+.bubu .eye.right { right: 28px; }
+
+.bubu .blush {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  background: #ffb6c1;
+  border-radius: 50%;
+  top: 52px;
+  opacity: 0.8;
+}
+
+.bubu .blush.left { left: 12px; }
+.bubu .blush.right { right: 12px; }
+
+.bubu .nose {
+  position: absolute;
+  width: 10px;
+  height: 7px;
+  background: #2c2c2c;
+  border-radius: 50%;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bubu .mouth {
+  position: absolute;
+  width: 16px;
+  height: 8px;
+  border-bottom: 3px solid #2c2c2c;
+  border-radius: 0 0 50% 50%;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bubu .bow {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 14px;
+}
+
+.bubu .bow::before,
+.bubu .bow::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #2c2c2c;
+  border-radius: 50% 50% 0 50%;
+  top: 0;
+}
+
+.bubu .bow::before { left: -4px; transform: rotate(-40deg); }
+.bubu .bow::after { right: -4px; transform: rotate(40deg) scaleX(-1); }
+
+/* Pure CSS Chibi Dudu (brown bear) */
+.dudu {
+  width: 150px;
+  height: 160px;
+}
+
+.dudu .body {
+  width: 120px;
+  height: 110px;
+  background: #d4a574;
+  border-radius: 50% 50% 45% 45%;
+  border: 3px solid #8b6f5c;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: inset -6px -6px 0 rgba(0,0,0,0.06);
+}
+
+.dudu .ear {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: #c4925a;
+  border: 3px solid #8b6f5c;
+  border-radius: 50%;
+  top: -10px;
+}
+
+.dudu .ear.left { left: 10px; }
+.dudu .ear.right { right: 10px; }
+
+.dudu .ear::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #e8b88a;
+  border-radius: 50%;
+  top: 7px;
+  left: 7px;
+}
+
+.dudu .eye {
+  position: absolute;
+  width: 13px;
+  height: 15px;
+  background: #2c2c2c;
+  border-radius: 50%;
+  top: 40px;
+}
+
+.dudu .eye.left { left: 32px; }
+.dudu .eye.right { right: 32px; }
+
+.dudu .blush {
+  position: absolute;
+  width: 20px;
+  height: 12px;
+  background: #f5a9b8;
+  border-radius: 50%;
+  top: 54px;
+  opacity: 0.85;
+}
+
+.dudu .blush.left { left: 14px; }
+.dudu .blush.right { right: 14px; }
+
+.dudu .nose {
+  position: absolute;
+  width: 12px;
+  height: 9px;
+  background: #5a4030;
+  border-radius: 50%;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dudu .mouth {
+  position: absolute;
+  width: 18px;
+  height: 9px;
+  border-bottom: 3px solid #5a4030;
+  border-radius: 0 0 50% 50%;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Heart between them */
+.heart-between {
+  font-size: 42px;
+  animation: heartBeat 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(255, 107, 138, 0.4));
+  margin: 0 -5px 30px;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+/* Miss U message box */
+.missu-box {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border: 3px solid #ffb6c1;
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  max-width: 520px;
+  margin: 0 auto 40px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.missu-box::before {
+  content: '♡';
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-size: 60px;
+  opacity: 0.12;
+  color: #ff6b8a;
+}
+
+.missu-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #8b6f5c;
+  line-height: 1.5;
+  min-height: 60px;
+  transition: opacity 0.4s;
+}
+
+.missu-from {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: #c4a484;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff8fab, #ff6b8a);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 28px rgba(255, 107, 138, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: #ff6b8a;
+  border: 2px solid #ffb6c1;
+}
+
+.btn-secondary:hover {
+  background: #ffe4ec;
+  transform: translateY(-3px);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* ===== Cards Grid ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 2px solid rgba(255, 182, 193, 0.5);
+  box-shadow: var(--shadow);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 16px 40px rgba(255, 107, 138, 0.22);
+  border-color: #ff8fab;
+}
+
+.card-emoji {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  display: block;
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(6deg); }
+  75% { transform: rotate(-6deg); }
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: #8b6f5c;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #a08070;
+  line-height: 1.5;
+}
+
+/* ===== Gallery specific ===== */
+.gallery-item {
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #ffe4ec, #e8d5f2);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  border: 3px solid white;
+  box-shadow: var(--shadow);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 20px 50px rgba(255, 107, 138, 0.3);
+}
+
+.gallery-item .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #8b6f5c;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover .caption {
+  transform: translateY(0);
+}
+
+/* ===== Notes / Interactive ===== */
+.note-input-area {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius);
+  padding: 30px;
+  border: 3px dashed #ffb6c1;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.note-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 14px 20px;
+  border: 2px solid #ffb6c1;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  outline: none;
+  margin: 12px 0;
+  background: #fff8f0;
+  color: #5a4a42;
+}
+
+.note-input:focus {
+  border-color: #ff6b8a;
+  box-shadow: 0 0 0 4px rgba(255, 107, 138, 0.15);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note-bubble {
+  background: white;
+  border-radius: 20px 20px 20px 4px;
+  padding: 16px 20px;
+  border: 2px solid #ffd1b3;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.note-bubble.from-bubu {
+  border-color: #ffb6c1;
+  margin-right: 40px;
+}
+
+.note-bubble.from-dudu {
+  border-color: #d4a574;
+  margin-left: 40px;
+  border-radius: 20px 20px 4px 20px;
+  background: #fff8f0;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Hug page ===== */
+.hug-zone {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hug-button {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(145deg, #ffb6c1, #ff8fab);
+  color: white;
+  font-size: 4rem;
+  cursor: pointer;
+  box-shadow: 0 12px 40px rgba(255, 107, 138, 0.4);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.hug-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 18px 50px rgba(255, 107, 138, 0.5);
+}
+
+.hug-button:active {
+  transform: scale(0.95);
+}
+
+.hug-counter {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ff6b8a;
+  margin-top: 24px;
+}
+
+/* Burst hearts on hug */
+.burst-heart {
+  position: fixed;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 999;
+  animation: burst 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ===== Page title ===== */
+.page-title {
+  text-align: center;
+  font-family: 'Comic Neue', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #ff6b8a;
+  margin-bottom: 10px;
+}
+
+.page-sub {
+  text-align: center;
+  color: #a08070;
+  margin-bottom: 36px;
+  font-weight: 600;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #c4a484;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer a {
+  color: #ff6b8a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* ===== Cursor trail ===== */
+.cursor-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 16px;
+  animation: cursorFade 0.8s ease-out forwards;
+}
+
+@keyframes cursorFade {
+  0% { transform: scale(1) translateY(0); opacity: 0.9; }
+  100% { transform: scale(0.4) translateY(-30px); opacity: 0; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .navbar {
+    gap: 4px;
+    padding: 10px 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  .character-stage {
+    gap: 0;
+  }
+  .bubu, .dudu {
+    transform: scale(0.85);
+  }
+  .heart-between {
+    font-size: 32px;
+  }
+  .missu-box {
+    padding: 20px;
+  }
+}
+
+/* Soft page enter animation */
+.main {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sparkle on click */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  font-size: 20px;
+  animation: sparkleAnim 0.7s ease-out forwards;
+}
+
+@keyframes sparkleAnim {
+  0% { transform: scale(0) rotate(0); opacity: 1; }
+  100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+}
